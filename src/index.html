@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11110f"><title>NIGHTBUS · chord route sequencer</title><link rel="stylesheet" href="./style.css"></head>
+<body data-product="nightbus"><main>
+<header><div class="brand"><span class="route">N22</span><div><h1>NIGHTBUS</h1><p>chord route sequencer</p></div></div><div class="transport"><label>BPM <input id="bpm" type="number" min="70" max="190" value="132"></label><button id="play">▶ run</button><button id="stop">■ stop</button><button id="export" class="hot">↓ WAV</button></div></header>
+<section class="studio">
+<div class="stage">
+<div class="destination"><div><span>route material</span><strong id="job">UKG LATE</strong></div><div class="status"><i></i><span id="status">ready · 1 bar</span></div></div>
+<div class="sequencer-wrap"><div id="sequencer" class="sequencer" aria-label="16 step chord sequence"></div></div>
+<canvas id="scope" width="1200" height="250" aria-label="Rendered chord loop waveform"></canvas>
+<div class="legend"><span><b class="off"></b>rest</span><span><b class="ghost"></b>ghost</span><span><b class="accent"></b>accent</span><span>tap window = cycle hit</span><span>tap floor = octave</span></div>
+</div>
+<aside class="rack">
+<nav class="recipes" aria-label="Job recipes"><button data-preset="ukg-late" class="active">UKG late</button><button data-preset="dub-pulse">dub pulse</button><button data-preset="jungle-chop">jungle chop</button></nav>
+<section><div class="section-head"><span>01 / chord seats</span><button class="fold" aria-expanded="true">−</button></div><div class="section-body">
+<label class="root">root <select id="root"><option value="0">C</option><option value="1">C♯</option><option value="2">D</option><option value="3">E♭</option><option value="4">E</option><option value="5" selected>F</option><option value="6">F♯</option><option value="7">G</option><option value="8">A♭</option><option value="9">A</option><option value="10">B♭</option><option value="11">B</option></select></label>
+<div id="tones" class="tones"></div><p class="hint">choose the chord's occupied seats. one seat always remains.</p></div></section>
+<section><div class="section-head"><span>02 / articulation</span><button class="fold" aria-expanded="true">−</button></div><div class="section-body sliders">
+<label>swing <output id="swingOut">58</output><input id="swing" type="range" min="50" max="72" value="58"></label><label>gate <output id="gateOut">42</output><input id="gate" type="range" min="10" max="95" value="42"></label></div></section>
+<section><div class="section-head"><span>03 / upholstery</span><button class="fold" aria-expanded="true">−</button></div><div class="section-body sliders">
+<label>shade <output id="shadeOut">38</output><input id="shade" type="range" min="0" max="100" value="38"></label><label>burn <output id="burnOut">24</output><input id="burn" type="range" min="0" max="100" value="24"></label><label>motion <output id="motionOut">34</output><input id="motion" type="range" min="0" max="100" value="34"></label><label>space <output id="spaceOut">30</output><input id="space" type="range" min="0" max="100" value="30"></label></div></section>
+<section><div class="section-head"><span>04 / route memory</span><button class="fold" aria-expanded="true">−</button></div><div class="section-body memory"><button id="copy">copy recipe</button><button id="paste">paste recipe</button><button id="reset">reset route</button><p id="memoryStatus" aria-live="polite"></p></div></section>
+</aside></section></main><script type="module" src="./app.js"></script></body></html>

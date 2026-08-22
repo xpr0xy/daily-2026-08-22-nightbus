@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {DEFAULT_STATE,PRESETS,canonicalState,render,encodeWav} from '../src/engine.js';
+import {createHash} from 'node:crypto';
+const hash=b=>createHash('sha256').update(b).digest('hex');
+test('deterministic stereo WAV and material sensitivity',()=>{const a=encodeWav(render(DEFAULT_STATE,132)),b=encodeWav(render(DEFAULT_STATE,132));assert.equal(hash(a),hash(b));assert.equal(a.length,b.length);for(const key of ['swing','gate','shade','burn','motion','space']){const s=canonicalState(DEFAULT_STATE);s[key]=key==='swing'?70:90;assert.notEqual(hash(a),hash(encodeWav(render(s,132))),key)}const s=canonicalState(DEFAULT_STATE);s.steps[1]=2;assert.notEqual(hash(a),hash(encodeWav(render(s,132))));s.steps[1]=0;s.tones[5]=true;assert.notEqual(hash(a),hash(encodeWav(render(s,132))));});
+test('job recipes produce structurally distinct audio',()=>{const hashes=Object.values(PRESETS).map(s=>hash(encodeWav(render(s,132))));assert.equal(new Set(hashes).size,3);});
+test('canonical state cannot become silent by empty voicing',()=>{const s=canonicalState({tones:Array(6).fill(false)});assert.ok(s.tones.some(Boolean));});
+test('WAV header is stereo PCM16 48 kHz',()=>{const b=encodeWav(render(DEFAULT_STATE,132)),v=new DataView(b.buffer);assert.equal(new TextDecoder().decode(b.slice(0,4)),'RIFF');assert.equal(v.getUint16(22,true),2);assert.equal(v.getUint32(24,true),48000);assert.equal(v.getUint16(34,true),16);assert.ok(b.length>100000);});
